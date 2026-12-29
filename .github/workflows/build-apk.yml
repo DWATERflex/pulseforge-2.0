@@ -18,7 +18,10 @@ jobs:
 
       - name: ZIP arşivini çıkar
         run: unzip -o PulseForgeStudioAndroid_v2.zip -d .
-
+      - name: Kotlin sürüm çakışmasını düzelt
+        run: |
+          printf '\ndependencies {\n    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")\n}\n' >> PulseForgeStudioAndroid/app/build.gradle
+          
       - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
