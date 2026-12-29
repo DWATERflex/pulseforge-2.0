@@ -1,0 +1,20 @@
+PulseForge Studio 2.0 — Windows Masaüstü & .EXE Rehberi
+=======================================================
+
+Bu klasörde iki farklı kullanım seçeneği bulunur:
+
+SEÇENEK 1: Kurulumsuz, Anında Masaüstü Penceresi (Önerilen)
+-----------------------------------------------------------
+1. "PulseForgeStudio_Baslat.bat" dosyasına çift tıklayın.
+2. Uygulama adres çubuğu olmadan bağımsız bir Windows masaüstü
+   uygulaması gibi açılır ve %100 çevrimdışı (internetsiz) çalışır.
+
+SEÇENEK 2: Tek Dosya "PulseForgeStudio.exe" Derlemek
+----------------------------------------------------
+1. Bilgisayarınızda Python kurulu olduğundan emin olun
+   (https://www.python.org/downloads/ — kurarken "Add Python to PATH" seçin).
+2. "EXE_Olustur.bat" dosyasına çift tıklayın.
+3. Betik otomatik olarak pywebview ve pyinstaller kurup
+   "dist\PulseForgeStudio.exe" dosyasını oluşturur ve klasörü açar.
+4. Oluşan PulseForgeStudio.exe dosyasını istediğiniz yere taşıyıp
+   tek başına çalıştırabilirsiniz.
