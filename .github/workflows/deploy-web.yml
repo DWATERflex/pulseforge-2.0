@@ -27,10 +27,12 @@ jobs:
       - name: Web sitesi dosyalarını hazırla
         run: |
           mkdir -p _site
-          unzip -p PulseForgeStudio_Windows_v2.1.zip PulseForgeStudio_Windows/pulseforge_studio.html > _site/index.html
+          unzip -p PulseForgeStudioAndroid_v2.1.zip PulseForgeStudioAndroid/app/src/main/assets/pulseforge_studio.html > _site/index.html
 
       - name: GitHub Pages kur
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Site paketini yükle
         uses: actions/upload-pages-artifact@v3
