@@ -1,12 +1,15 @@
-name: Deploy PulseForge Studio Web
+name: Deploy Flex Studio Web & Open Source
 
 on:
   push:
-    branches: [ main ]
+    branches: ["main"]
+    paths:
+      - "FlexStudioAndroid_v2.2.zip"
+      - ".github/workflows/deploy-web.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,30 +18,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sync-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract open-source code into repository
+        run: |
+          if [ -f "FlexStudioAndroid_v2.2.zip" ]; then
+            rm -rf src
+            mkdir -p src/android
+            unzip -o FlexStudioAndroid_v2.2.zip -d /tmp/flex_extract
+            cp /tmp/flex_extract/PulseForgeStudioAndroid/app/src/main/assets/pulseforge_studio.html src/flex_studio.html
+            cp -r /tmp/flex_extract/PulseForgeStudioAndroid/app/src/main/java src/android/
+            cp -r /tmp/flex_extract/PulseForgeStudioAndroid/app/src/main/res src/android/
+            cp /tmp/flex_extract/PulseForgeStudioAndroid/app/src/main/AndroidManifest.xml src/android/
+            cp /tmp/flex_extract/PulseForgeStudioAndroid/app/build.gradle src/android/
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add src/
+            git diff --staged --quiet || git commit -m "Sync open-source code for Flex Studio v2.2 [skip ci]"
+            git push
+          fi
+
   deploy:
+    needs: sync-source
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Depoyu indir
-        uses: actions/checkout@v4
-
-      - name: Web sitesi dosyalarını hazırla
+      - uses: actions/checkout@v4
+      - name: Prepare GitHub Pages site
         run: |
           mkdir -p _site
           unzip -p FlexStudioAndroid_v2.2.zip PulseForgeStudioAndroid/app/src/main/assets/pulseforge_studio.html > _site/index.html
-
-      - name: GitHub Pages kur
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          enablement: true
-
-      - name: Site paketini yükle
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '_site'
-
-      - name: GitHub Pages'e yayınla
-        id: deployment
+          path: "_site"
+      - id: deployment
         uses: actions/deploy-pages@v4
